@@ -1,0 +1,13 @@
+<div class="card">
+    <img src="{{ movie.ImageUrl }}" alt="{{ movie.Title }}"
+         onerror="this.src='https://via.placeholder.com/400x600?text=' + encodeURIComponent('{{ movie.Title }}');">
+    <div class="card-body">
+        <h3>{{ movie.Title }}</h3>
+        <p>{{ movie.Description }}</p>
+        <button class="like-btn {% if movie.liked %}liked{% endif %}"
+                data-id="{{ movie.id }}"
+                aria-pressed="{% if movie.liked %}true{% else %}false{% endif %}">
+            {% if movie.liked %}Bəyənildi{% else %}Bəyən{% endif %}
+        </button>
+    </div>
+</div>

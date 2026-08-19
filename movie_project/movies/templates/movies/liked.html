@@ -1,0 +1,22 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Bəyənilən filmlər{% endblock %}
+
+{% block content %}
+
+<h1>Bəyəndiyiniz filmlər</h1>
+
+{% if movies %}
+    <div class="grid">
+        {% for movie in movies %}
+            {% include "movies/_movie_card.html" %}
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        Hələ heç bir film bəyənməmisiniz.<br>
+        <a href="/">Bütün filmlər</a> səhifəsindən filmləri bəyənin.
+    </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Movie Recommendation{% endblock %}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            color: #222;
+            margin: 0;
+            padding-top: 72px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .navbar a.brand {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            text-decoration: none;
+        }
+
+        nav a {
+            margin-right: 16px;
+            color: #333;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0 0 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin: 28px 0 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background: #fff;
+            display: block;
+        }
+
+        .card-body {
+            padding: 12px;
+        }
+
+        .card-body h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+
+        .card-body p {
+            margin: 0 0 10px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .like-btn {
+            border: 1px solid #ccc;
+            background: #fff;
+            color: #333;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .like-btn.liked {
+            background: #ffe3e8;
+            border-color: #ff8ba0;
+            color: #c1203d;
+        }
+
+        .empty-state {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="navbar-inner">
+        <a class="brand" href="/">Film Tövsiyə Sistemi</a>
+        <nav>
+            <a href="/">Bütün filmlər</a>
+            <a href="/liked/">Bəyənilənlər</a>
+            <a href="/recommendations/">Tövsiyələr</a>
+        </nav>
+    </div>
+</div>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<input type="hidden" id="csrfToken" value="{{ csrf_token }}">
+
+<script>
+    function getCookie(name) {
+        const value = '; ' + document.cookie;
+        const parts = value.split('; ' + name + '=');
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return '';
+    }
+
+    async function toggleLike(btn, id) {
+        btn.disabled = true;
+        try {
+            const res = await fetch('/like/' + id + '/', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken') || document.getElementById('csrfToken').value
+                },
+                credentials: 'same-origin'
+            });
+            const data = await res.json();
+            btn.classList.toggle('liked', data.liked);
+            btn.textContent = data.liked ? 'Bəyənildi' : 'Bəyən';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    document.querySelectorAll('.like-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleLike(btn, btn.dataset.id));
+    });
+</script>
+
+</body>
+
+</html>

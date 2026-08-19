@@ -1,0 +1,14 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Movie Recommendation{% endblock %}
+
+{% block content %}
+
+<h1>Bütün filmlər</h1>
+<div class="grid">
+    {% for movie in movies %}
+        {% include "movies/_movie_card.html" %}
+    {% endfor %}
+</div>
+
+{% endblock %}

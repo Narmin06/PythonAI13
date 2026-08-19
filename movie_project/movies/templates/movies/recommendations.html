@@ -1,0 +1,22 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Sizə uyğun filmlər{% endblock %}
+
+{% block content %}
+
+<h1>Sizə uyğun filmlər</h1>
+
+{% if movies %}
+    <div class="grid">
+        {% for movie in movies %}
+            {% include "movies/_movie_card.html" %}
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        Tövsiyələr üçün əvvəlcə ən azı bir filmi bəyənin.<br>
+        <a href="/">Bütün filmlər</a> səhifəsindən bəyəndiyiniz filmləri seçin.
+    </div>
+{% endif %}
+
+{% endblock %}
